@@ -1,0 +1,181 @@
+import os
+import time
+import sys
+import subprocess
+import urllib.request
+from datetime import datetime
+from zoneinfo import ZoneInfo
+
+GREEN = "\033[32m"
+CYAN = "\033[36m"
+YELLOW = "\033[33m"
+MAGENTA = "\033[35m"
+RED = "\033[31m"
+RESET = "\033[0m"
+
+
+def clear():
+    os.system("clear")
+
+
+def wib():
+    return datetime.now(ZoneInfo("Asia/Jakarta")).strftime("%d-%m-%Y %H:%M:%S")
+
+
+def box(text):
+    line = "═" * (len(text) + 4)
+    print(GREEN + f"╔{line}╗")
+    print(f"║  {text}  ║")
+    print(f"╚{line}╝" + RESET)
+
+
+def logo():
+    print(MAGENTA + r"""
+██████╗  █████╗ ███╗   ██╗███████╗
+██╔══██╗██╔══██╗████╗  ██║╚══███╔╝
+██████╔╝███████║██╔██╗ ██║  ███╔╝
+██╔══██╗██╔══██║██║╚██╗██║ ███╔╝
+██║  ██║██║  ██║██║ ╚████║███████╗
+╚═╝  ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝╚══════╝
+""" + RESET)
+
+
+def loading():
+    for loop in range(1, 6):
+        clear()
+        logo()
+        box(f"LOADING MODERN {loop}/5")
+
+        for i in range(1, 1001, 5):
+            bar = "█" * (i // 50)
+            sys.stdout.write(f"\r{YELLOW}Loading {i}% {bar}{RESET}")
+            sys.stdout.flush()
+            time.sleep(0.01)
+
+        print("\n")
+        time.sleep(0.4)
+
+
+def system_check():
+    clear()
+    box("SYSTEM CHECK 30 DETIK")
+
+    start = time.time()
+
+    while time.time() - start < 30:
+        sisa = int(30 - (time.time() - start))
+        sys.stdout.write(f"\r{CYAN}Memeriksa sistem... {sisa} detik ")
+        sys.stdout.flush()
+        time.sleep(1)
+
+    print("\nSystem Ready!\n")
+    time.sleep(1)
+
+
+# -------- MENU FITUR ----------
+
+def developer():
+    clear()
+    box("DEVELOPER")
+
+    print("""
+t.me/Ranzkecebet
+author : Raiz
+github : https://github.com
+""")
+
+    input(GREEN + "ENTER untuk kembali..." + RESET)
+
+
+def check_root():
+    clear()
+    box("ROOT STATUS")
+
+    # hanya cek, bukan melakukan root
+    result = os.system("which su > /dev/null 2>&1")
+
+    if result == 0:
+        print(GREEN + "Binary 'su' ditemukan.\nDevice kemungkinan punya akses root." + RESET)
+    else:
+        print(RED + "Tidak ada akses root (device aman)." + RESET)
+
+    input("\nENTER untuk kembali...")
+
+
+def restart_launcher():
+    print(YELLOW + "\nMerestart launcher...\n" + RESET)
+    time.sleep(2)
+    os.execv(sys.executable, ['python'] + sys.argv)
+
+
+def check_ip():
+    clear()
+    box("CHECK PUBLIC IP")
+
+    try:
+        ip = urllib.request.urlopen("https://api.ipify.org").read().decode()
+        print(GREEN + f"IP Publik Kamu: {ip}" + RESET)
+    except:
+        print(RED + "Gagal mengambil IP (cek koneksi internet)" + RESET)
+
+    input("\nENTER untuk kembali...")
+
+
+def terminal_mode():
+    clear()
+    box("TERMINAL MODE")
+    print(CYAN + "Jam WIB:", wib(), RESET)
+    print("Ketik 'exit' untuk keluar.\n")
+
+    subprocess.call(["bash"])
+
+
+# -------- MENU UTAMA ----------
+
+def menu():
+    while True:
+        clear()
+        box("Ranz Worm VVIP")
+        print(CYAN + "Jam WIB:", wib(), RESET)
+        print()
+
+        print("[ 1. developer ]")
+        print("[ 2. terminal ]")
+        print("[ 3. root status ]")
+        print("[ 4. restart launcher ]")
+        print("[ 5. check IP ]\n")
+
+        pilih = input(GREEN + "RanzWorm24.01# " + RESET)
+
+        if pilih == "1":
+            developer()
+
+        elif pilih == "2":
+            terminal_mode()
+            break
+
+        elif pilih == "3":
+            check_root()
+
+        elif pilih == "4":
+            restart_launcher()
+
+        elif pilih == "5":
+            check_ip()
+
+        else:
+            print("Menu tidak tersedia!")
+            time.sleep(1)
+
+
+def boot():
+    clear()
+    box("Tunggu 1-2 menit...")
+    time.sleep(60)
+
+    loading()
+    system_check()
+    menu()
+
+
+boot()
